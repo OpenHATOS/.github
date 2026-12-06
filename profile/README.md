@@ -89,7 +89,7 @@ HATOS runs on one board today. Support for more hardware is planned.
 | --- | --- |
 | Source, issues, and releases | [kerryhatcher/hatos](https://github.com/kerryhatcher/hatos) |
 | Guides and architecture notes | [docs/](https://github.com/kerryhatcher/hatos/tree/main/docs) |
-| Engineering journal | [worklog.md](https://github.com/kerryhatcher/hatos/blob/main/worklog.md) |
+| Engineering journal (archived 2026-12-06) | [worklog.md in git history](https://github.com/kerryhatcher/hatos/blob/55b2ff2f56a97914274af3be13a9e4ee0b513d12/worklog.md) |
 
 ## 🤝 Contributing
 

@@ -97,9 +97,9 @@ users (for example the compositor or `hatos-git`).
 
 | Repository | Contains | Releases | CI gate |
 | --- | --- | --- | --- |
-| `hatos` | The current repository, transferred as-is: `kernel/`, `crates/`, `config/`, `scripts/`, `tests/`, `docs/`, `worklog.md`, the `linux/` submodule | Distro releases with board images and update payloads; kernel and userspace tags | `just check`, SonarCloud, CodeRabbit, QEMU smoke (advisory) |
+| `hatos` | The current repository, transferred as-is: `kernel/`, `crates/`, `config/`, `scripts/`, `tests/`, `docs/`, the `linux/` submodule | Distro releases with board images and update payloads; kernel and userspace tags | `just check`, SonarCloud, CodeRabbit, QEMU smoke (advisory) |
 | `imager` | Cargo workspace: core library, CLI, desktop app | SemVer; CLI and desktop ship together as .deb and .rpm, later Flatpak, macOS, Windows | Rust checks; package builds on x86_64 and aarch64 |
-| `website` | Astro + Starlight site, blog drawn from `worklog.md`, downloads page | Continuous deploy on merge | Build, link check, preview deploy per PR |
+| `website` | Astro + Starlight site, blog drawn from the engineering record (see section 7), downloads page | Continuous deploy on merge | Build, link check, preview deploy per PR |
 | `bench` | `tools/esp32s3-hid-injector`, `tools/xiao-uart-bridge`, fixtures, bench docs and bench-only agent skills | Firmware tags when needed | Firmware build |
 | `infra` | Wrangler configs, R2 bucket settings, DNS records, public signing keys, update-channel policy | Applied on merge through a protected environment | Plan on PR, apply on merge |
 | `.github` | Org profile, default community health files, issue and PR templates, reusable workflows, proposals like this one | None | Lint |
@@ -259,8 +259,14 @@ Add to `CONTRIBUTING.md`:
   Hardware (QEMU, Pi 3 B, and later boards). Keep labels for `testing`, `hgit`, `hatosctl`.
 - Milestones per distro release in `hatos`.
 - Discussions on `hatos` only, so issues stay actionable.
-- `worklog.md` stays append-only in `hatos`; the website draws blog posts from
-  it.
+- Blog material. `worklog.md` was retired on 2026-12-06 (commit `ab797d2`)
+  because one shared append-only file was too cumbersome with several agents
+  working in parallel. Its full history stays in git: the last version is at
+  [`55b2ff2`](https://github.com/kerryhatcher/hatos/blob/55b2ff2f56a97914274af3be13a9e4ee0b513d12/worklog.md), and `git log --follow -- worklog.md` shows every entry.
+  The website draws posts from that archive for the early history, and from
+  the places new findings now go: `docs/` pages, commit messages, pull
+  request descriptions and issues. Label notable PRs and issues (for example
+  `blog`) so they are easy to collect into posts.
 
 ## 8. Organization settings
 
