@@ -9,6 +9,12 @@
 
 ## Summary
 
+HATOS is a general-purpose operating system. The Raspberry Pi 3 B is its first
+supported board, so some details below (SD cards, the A/B slot layout,
+Raspberry Pi Imager) describe that board. Design each piece so other boards
+can be added.
+
+
 Keep the operating system in one main repository. Give each separate product
 (website, imager, bench hardware, infrastructure) its own repository. Do not
 store built packages, OS updates or SD images in git. CI attaches them to
@@ -130,7 +136,9 @@ Both front ends call the same core.
 The imager reads its catalogue from `images.openhatos.org` and checks it with
 the same signing keys as the update repository. Keep the Raspberry Pi Imager
 `os_list` JSON layout, so the official Raspberry Pi Imager can also install
-HATOS from a custom repository URL.
+HATOS on Raspberry Pi boards from a custom repository URL. Entries list the
+boards they support, so the same catalogue can carry images for later
+boards.
 
 ## 3. Release delivery on openhatos.org
 
@@ -248,7 +256,7 @@ Add to `CONTRIBUTING.md`:
 - Org issue types: Bug, Feature, Task, Limitation (replacing the `limitation`
   label), with sub-issues for epics.
 - Org issue fields: Area (kernel, userspace, GUI, updates, imager, site) and
-  Hardware (QEMU, Pi 3 B). Keep labels for `testing`, `hgit`, `hatosctl`.
+  Hardware (QEMU, Pi 3 B, and later boards). Keep labels for `testing`, `hgit`, `hatosctl`.
 - Milestones per distro release in `hatos`.
 - Discussions on `hatos` only, so issues stay actionable.
 - `worklog.md` stays append-only in `hatos`; the website draws blog posts from
@@ -297,7 +305,7 @@ Add to `CONTRIBUTING.md`:
   is ready, dated by release month?
 - **Signing keys:** where the offline TUF root and targets keys live (for
   example two hardware keys, one off-site), and who besides the owner can sign.
-- **Default update policy on a headless Pi:** stage automatically and wait for
+- **Default update policy on a headless device:** stage automatically and wait for
   SSH confirmation, or install automatically in a maintenance window?
 - **DCO:** require sign-off on every commit, including agent-made ones (the
   human signs)?

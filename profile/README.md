@@ -1,16 +1,16 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OpenHATOS/.github/main/profile/assets/header-dark.svg">
-  <img alt="HATOS: Rust kernel and userspace from EL1 to Iced on Raspberry Pi 3 B" src="https://raw.githubusercontent.com/OpenHATOS/.github/main/profile/assets/header.svg" width="100%">
+  <img alt="HATOS: Rust kernel and userspace from EL1 to Iced" src="https://raw.githubusercontent.com/OpenHATOS/.github/main/profile/assets/header.svg" width="100%">
 </picture>
 
 [![CI](https://github.com/kerryhatcher/hatos/actions/workflows/ci.yml/badge.svg)](https://github.com/kerryhatcher/hatos/actions/workflows/ci.yml)
 ![Rust 1.100, edition 2024](https://img.shields.io/badge/rust-1.100%20%7C%20edition%202024-orange.svg)
-![Hardware: QEMU and Pi 3 B verified](https://img.shields.io/badge/hardware-QEMU%20%2B%20Pi%203%20B-brightgreen.svg)
+![First board: Raspberry Pi 3 B, verified in QEMU and on hardware](https://img.shields.io/badge/first%20board-Pi%203%20B%20%2B%20QEMU-brightgreen.svg)
 
-**HATOS** (the HATcher Operating System) is a Raspberry Pi 3 B operating system written in Rust, from the bare-metal AArch64 kernel up through PID 1, a custom Wayland compositor, and a multi-app Iced GUI.
+**HATOS** (the HATcher Operating System) is a general-purpose operating system written in Rust, from the bare-metal kernel up through PID 1, a custom Wayland compositor, and a multi-app Iced GUI. It started on the Raspberry Pi 3 B, its first supported board; more hardware is planned.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/OpenHATOS/.github/main/profile/assets/screenshot-launcher.png" alt="The HATOS app launcher showing six apps on an emulated Raspberry Pi 3 B" width="48%">
+  <img src="https://raw.githubusercontent.com/OpenHATOS/.github/main/profile/assets/screenshot-launcher.png" alt="The HATOS app launcher showing six apps" width="48%">
   <img src="https://raw.githubusercontent.com/OpenHATOS/.github/main/profile/assets/screenshot-monitor.png" alt="System Monitor with live temperature, CPU, RAM and filesystem gauges" width="48%">
 </p>
 
@@ -44,7 +44,7 @@ cd hatos
 just gui
 ```
 
-`just gui` builds the Rust kernel and the ARM64 apps, then opens QEMU's Raspberry Pi 3 B in a window.
+`just gui` builds the Rust kernel and the ARM64 apps, then runs them in a window on QEMU's emulated Raspberry Pi 3 B, the first supported board.
 
 ## 📦 Installation
 
@@ -67,12 +67,14 @@ just smoke   # verify headless boot with PID 1, 4 CPUs, and a shell
 
 ## 💡 Why HATOS
 
-Most small systems carry a large C kernel and a C userspace. HATOS asks how small and clean a graphical Pi OS can be when every layer is Rust.
+Most small systems carry a large C kernel and a C userspace. HATOS asks how small and clean a graphical OS can be when every layer is Rust.
 
 The Rust kernel speaks the Linux AArch64 ABI, so the same musl binaries run on the Rust kernel or on upstream Linux. You can compare them side by side.
 
 <details>
 <summary><b>📋 Project status</b></summary>
+
+HATOS runs on one board today. Support for more hardware is planned.
 
 | Target | Status |
 | --- | --- |
